@@ -1,11 +1,52 @@
 body {
     margin: 0;
     font-family: "Hanken Grotesk", sans-serif;
-}
-
-main {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    justify-content: center;
     align-items: center;
+    background-color: rgba(40, 39, 38, 1)
 }
+
+button {
+    font-family: "Hanken Grotesk", sans-serif;
+    cursor: pointer;
+}
+
+.language-container {
+    display: flex;
+    flex-direction: row;
+    gap: 2px;
+}
+
+.word-container {
+    display: flex;
+    flex-direction: row;
+    gap: 3px;
+}
+
+.keyboard-container {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+}
+
+.keyboard-container button {
+    background-color: rgba(252, 186, 41, 1);
+    border: rgba(215, 215, 215, 1) 1px solid;
+    font: semibold 600 16px;
+
+}
+
+.language-box {
+    height: 40px;
+    font: bold 700 12px;
+}
+
+.character-box {
+    background-color: rgba(50, 50, 50, 1);
+    border: rgba(249, 244, 218, 1) 1px solid;
+    font: bold 700 18px;
+}
+
