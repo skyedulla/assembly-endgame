@@ -5,8 +5,23 @@ import { languages } from "./languages.js"
 
 export default function App() {
     const [currentWord, setCurrentWord] = React.useState(() => getRandomWord())
+    const [guessedLetters, setGuessedLetters] = React.useState([])
 
-    
+    const incorrectGuesses = guessedLetters.filter(letter => !currentWord.includes(letter)).length
+
+    gameLost = incorrectGuesses.current >= 8
+    gameWon = currentWord.split('').every(char => guessedLetters.includes(char))
+
+
+
+    function guessLetter(letter) {
+        setGuessedLetters(prevGuessedLetters => [...prevGuessedLetters, letter])
+        if (currentWord.includes(letter)) {
+            
+        } else {
+            incorrectGuesses.current++
+        }
+    }
     const languageElements = languages.map((langObj) => {
         const styles = {
             backgroundColor: langObj.backgroundColor,
@@ -23,15 +38,20 @@ export default function App() {
     const characterElements = currentWord.split('').map((char) => {
         return (
             <div className="character-box">
-                <p>{char.toUpperCase()}</p>
+                <p className={guessedLetters.includes(char) ? 'visible' : 'hidden'}>{char.toUpperCase()}</p>
             </div>
         )
     })
 
     const keyElements = [ 'a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z']
                         .map((letter) => {
+                            const styles = {
+                                backgroundColor: guessedLetters.includes(letter) ? 
+                                (currentWord.includes(letter) ? 'rgba(16, 169, 91, 1)' : 'rgba(236, 93, 73, 1)') : 
+                                'rgba(252, 186, 41, 1)',
+                            }
                             return (
-                                <button>
+                                <button style={styles} key={letter} onClick={() => guessLetter(letter)}>
                                     <p>{letter.toUpperCase()}</p>
                                 </button>
                             )
