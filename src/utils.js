@@ -5,7 +5,7 @@ export function getRandomWord() {
     return words[randNum]
 }
 
-export function getFarewellText() {
+export function getFarewellText(language) {
     const options = [
         `Farewell, ${language}`,
         `Adios, ${language}`,
@@ -21,6 +21,6 @@ export function getFarewellText() {
         `${language} has left the building`
     ];
 
-    randNum = Math.floor(Math.random() * options.length)
+    const randNum = Math.floor(Math.random() * options.length)
     return options[randNum]
 }

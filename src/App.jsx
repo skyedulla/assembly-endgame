@@ -9,8 +9,11 @@ export default function App() {
 
     const incorrectGuesses = guessedLetters.filter(letter => !currentWord.includes(letter)).length
 
-    gameLost = incorrectGuesses.current >= 8
-    gameWon = currentWord.split('').every(char => guessedLetters.includes(char))
+    const gameLost = incorrectGuesses >= 8
+    const gameWon = currentWord.split('').every(char => guessedLetters.includes(char))
+    
+    const language = languages[incorrectGuesses - 1]
+    const showBanner = true
 
 
 
@@ -22,22 +25,25 @@ export default function App() {
             incorrectGuesses.current++
         }
     }
+
     const languageElements = languages.map((langObj) => {
         const styles = {
             backgroundColor: langObj.backgroundColor,
             color: langObj.color
         }
 
+        const id = 1
+
         return (
-            <div style={styles} className="language-box">
+            <div key={id++} style={styles} className="language-box">
                 <p>{langObj.name}</p>
             </div>
         )
     })
     
-    const characterElements = currentWord.split('').map((char) => {
+    const characterElements = currentWord.split('').map((char, index) => {
         return (
-            <div className="character-box">
+            <div key={index} className="character-box">
                 <p className={guessedLetters.includes(char) ? 'visible' : 'hidden'}>{char.toUpperCase()}</p>
             </div>
         )
@@ -50,8 +56,11 @@ export default function App() {
                                 (currentWord.includes(letter) ? 'rgba(16, 169, 91, 1)' : 'rgba(236, 93, 73, 1)') : 
                                 'rgba(252, 186, 41, 1)',
                             }
+
+                            const id = 0
+
                             return (
-                                <button style={styles} key={letter} onClick={() => guessLetter(letter)}>
+                                <button style={styles} key={id++} onClick={() => guessLetter(letter)}>
                                     <p>{letter.toUpperCase()}</p>
                                 </button>
                             )
@@ -62,6 +71,9 @@ export default function App() {
             <div className="title-container">
                 <h1 className="title">Assembly: Endgame</h1>
                 <p className="rules">Guess the word in under 8 attempts keep the programming world safe from Assembly!</p>
+                {showBanner && <div className="farewell-banner">
+                    <p>{getFarewellText(language)}</p>
+                </div>}
             </div>
             
             
