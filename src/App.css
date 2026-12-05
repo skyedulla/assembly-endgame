@@ -1,12 +1,15 @@
 body {
     margin: 0;
     font-family: "Hanken Grotesk", sans-serif;
+}
+
+main {
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
     justify-content: center;
     align-items: center;
-    background-color: rgba(40, 39, 38, 1)
+    background-color: rgba(40, 39, 38, 1);
+    min-height: 100vh;
 }
 
 button {
@@ -14,39 +17,88 @@ button {
     cursor: pointer;
 }
 
+.title-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0px 57px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.title {
+    color: rgba(249, 244, 218, 1);
+    font-weight: 500;
+    font-size: 20px;
+}
+
+.rules {
+    justify-self: center;
+}
+
 .language-container {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 300px;
     gap: 2px;
+    margin-bottom: 20px;
 }
 
 .word-container {
     display: flex;
     flex-direction: row;
     gap: 3px;
+    margin-bottom: 100px;
 }
 
 .keyboard-container {
-    display: flex;
-    flex-direction: row;
-    gap: 8px;
+    display: grid;
+    grid-template-columns: repeat(10, 40px);
+    justify-content: center;
+    gap: 7px;
+
+    button {
+        background-color: rgba(252, 186, 41, 1);
+        border: rgba(215, 215, 215, 1) 1px solid;
+        box-sizing: border-box;
+        font: 600 16px "Hanken Grotesk", sans-serif;
+        border-radius: 4px;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    button:nth-child(21) {
+        grid-column-start: 3;
+    }
 }
 
-.keyboard-container button {
-    background-color: rgba(252, 186, 41, 1);
-    border: rgba(215, 215, 215, 1) 1px solid;
-    font: semibold 600 16px;
 
-}
 
 .language-box {
-    height: 40px;
-    font: bold 700 12px;
+    height: 25px;
+    font: 700 12px "Hanken Grotesk", sans-serif;
+    border-radius: 3px;
+    padding: 0px;
+    display: flex;
+    align-items: center;
+    padding: 5px;
 }
 
 .character-box {
     background-color: rgba(50, 50, 50, 1);
-    border: rgba(249, 244, 218, 1) 1px solid;
-    font: bold 700 18px;
+    color: rgba(249, 244, 218, 1);
+    border-bottom: rgba(249, 244, 218, 1) 1px solid;
+    font: 700 18px "Hanken Grotesk", sans-serif;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
 }
 

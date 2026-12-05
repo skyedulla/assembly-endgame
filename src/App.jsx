@@ -1,15 +1,14 @@
 import './App.css'
-import { getRandomWord, getFarwellText } from "./utils.js"
+import { getRandomWord, getFarewellText } from "./utils.js"
 import React from "react"
 import { languages } from "./languages.js"
-import Key from "./Key.jsx"
 
 export default function App() {
-    [currentWord, setCurrentWord] = React.useState(() => getRandomWord())
+    const [currentWord, setCurrentWord] = React.useState(() => getRandomWord())
 
     
     const languageElements = languages.map((langObj) => {
-        styles = {
+        const styles = {
             backgroundColor: langObj.backgroundColor,
             color: langObj.color
         }
@@ -24,7 +23,7 @@ export default function App() {
     const characterElements = currentWord.split('').map((char) => {
         return (
             <div className="character-box">
-                <p>{char}</p>
+                <p>{char.toUpperCase()}</p>
             </div>
         )
     })
@@ -33,15 +32,19 @@ export default function App() {
                         .map((letter) => {
                             return (
                                 <button>
-                                    <p>{letter}</p>
+                                    <p>{letter.toUpperCase()}</p>
                                 </button>
                             )
                         })
 
     return (
         <main>
-            <h1>Assembly: Endgame</h1>
-            <p>Guess the word in under 8 attempts keep the programming world safe from Assembly!</p>
+            <div className="title-container">
+                <h1 className="title">Assembly: Endgame</h1>
+                <p className="rules">Guess the word in under 8 attempts keep the programming world safe from Assembly!</p>
+            </div>
+            
+            
             <div className="language-container">
                 {languageElements}
             </div>
